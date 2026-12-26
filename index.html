@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0E0E11" />
+    <link rel="icon" href="data:," />
+    <title>Opening trainer</title>
+  </head>
+  <body>
+    <main id="app">
+      <header class="info">
+        <div class="meta label"><span id="line"></span><span id="count"></span></div>
+        <div class="track"><div id="progress"></div></div>
+        <div aria-live="polite">
+          <p id="status" class="label"></p>
+          <p id="explanation"></p>
+        </div>
+      </header>
+      <section class="stage">
+        <div id="frame"><div id="board"></div></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
