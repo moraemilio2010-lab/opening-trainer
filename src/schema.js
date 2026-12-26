@@ -42,7 +42,6 @@ export function readRepertoire(data) {
   for (const { fen, play: san, why, replies } of data.nodes) {
     const where = `node ${fen}`;
     const pos = positionId(fen);
-    if (nodes.has(pos)) fail(where, 'appears twice');
     if (typeof why !== 'string' || !why) fail(where, 'has no "why"');
     if (new Chess(fen).turn() !== color[0]) fail(where, `it is not ${color}'s turn`);
     const mine = play(fen, san, where);
@@ -51,7 +50,11 @@ export function readRepertoire(data) {
       if (positionId(theirs.after) !== positionId(target)) fail(where, `reply ${reply} does not lead to ${target}`);
       return { pos: positionId(target), lead: { fen: mine.after, lastMove: [theirs.from, theirs.to] } };
     });
-    nodes.set(pos, { fen, move: mine.san, why, next });
+    // The same board listed twice is a transposition: one position to learn.
+    const twin = nodes.get(pos);
+    if (!twin) nodes.set(pos, { fen, move: mine.san, why, next });
+    else if (twin.move !== mine.san) fail(where, `plays ${mine.san}, but the same position also plays ${twin.move}`);
+    else twin.next.push(...next.filter((n) => !twin.next.some((t) => t.pos === n.pos)));
   }
 
   const positions = new Map();

@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { Chess, DEFAULT_POSITION } from 'chess.js';
 import { compareGames, groupDivergences } from '../src/games.js';

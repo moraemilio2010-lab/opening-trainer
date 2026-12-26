@@ -5,9 +5,9 @@ import { readRepertoire } from '../src/schema.js';
 
 const dir = new URL('../content/repertoire/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-if (!files.length) console.warn('content/repertoire/ is empty: building with the PLACEHOLDER fixture.');
 
-let failed = false;
+let failed = files.length === 0;
+if (failed) console.error('content/repertoire/ has no JSON files.');
 for (const file of files) {
   try {
     const { positions } = readRepertoire(JSON.parse(readFileSync(new URL(file, dir), 'utf8')));
