@@ -14,18 +14,21 @@ export function today(now = new Date()) {
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000;
 }
 
-/** The card after an answer. A new position counts as box 1. `at` is the time in ms. */
-export function review(card, correct, day, at) {
+/** The card after an answer. A new position counts as box 1. */
+export function review(card, correct, day) {
   const box = correct ? Math.min((card?.box ?? 1) + 1, INTERVALS.length) : 1;
-  return { box, due: day + INTERVALS[box - 1], at };
+  return { ...card, box, due: day + INTERVALS[box - 1] };
 }
 
 /**
- * Whether leaving book in a game played at `gameTime` (ms) sends the position to
- * box 1. A position drilled since that game stays put, so checking the same
- * games twice does not undo later practice.
+ * The card after leaving book in a game that ended at `gameTime`: box 1. The
+ * card remembers the newest such game, so checking the same games again does
+ * not undo later practice. Returns null if this game was already counted.
  */
-export const shouldDrop = (card, gameTime) => !(card?.at >= gameTime);
+export function lapse(card, gameTime, day) {
+  if (card?.game >= gameTime) return null;
+  return { ...review(card, false, day), game: gameTime };
+}
 
 /**
  * Up to SESSION_MAX due positions: seen ones first, lowest box and most overdue

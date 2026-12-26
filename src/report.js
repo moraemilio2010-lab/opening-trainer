@@ -1,5 +1,5 @@
 import { PLAYER, compareGames, fetchGames, groupDivergences } from './games.js';
-import { review, shouldDrop, today } from './srs.js';
+import { lapse, today } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -49,8 +49,9 @@ export function initReport({ repertoires, cards, onDrop, onBack }) {
 
       const dropped = new Set();
       for (const { game, position } of reports.flatMap((r) => r.divergences)) {
-        if (!shouldDrop(cards[position.key], game.end_time * 1000)) continue;
-        cards[position.key] = review(cards[position.key], false, today(), Date.now());
+        const card = lapse(cards[position.key], game.end_time, today());
+        if (!card) continue;
+        cards[position.key] = card;
         dropped.add(position.key);
       }
       if (dropped.size) onDrop();

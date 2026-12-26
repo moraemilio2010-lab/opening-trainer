@@ -4,7 +4,7 @@ import { drill } from './drill.js';
 import { positions, repertoires } from './repertoire.js';
 import { initReport } from './report.js';
 import { loadCards, saveCards } from './progress.js';
-import { nextDue, pickSession, review, shouldDrop, today } from './srs.js';
+import { nextDue, pickSession, review, today } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -37,7 +37,7 @@ async function runSession(session) {
     showProgress(position);
     $('session').textContent = `${i + 1} of ${session.length}`;
     await drill(ui, position, (correct) => {
-      cards[position.key] = review(cards[position.key], correct, today(), Date.now());
+      cards[position.key] = review(cards[position.key], correct, today());
       saved = saveCards(cards);
       if (!correct) missed.push(position);
     });

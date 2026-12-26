@@ -4,7 +4,7 @@ const KEY = 'trainer.progress.v1';
 
 const isCard = (c) => Number.isInteger(c?.box) && c.box >= 1 && c.box <= INTERVALS.length && Number.isInteger(c.due);
 
-/** { [position key]: { box, due, at } } */
+/** { [position key]: { box, due, game? } }, see srs.js */
 export function loadCards() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
