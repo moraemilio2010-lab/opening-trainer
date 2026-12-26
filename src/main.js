@@ -1,6 +1,7 @@
 import './style.css';
 import { createBoard } from './board.js';
 import { drill } from './drill.js';
+import { positions } from './repertoire.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,12 +17,15 @@ const ui = {
   explanation: $('explanation'),
 };
 
-// Stage 1: one hard-coded position. It is a placeholder, not repertoire content.
-const position = {
-  fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1',
-  orientation: 'white',
-  move: 'e4',
-  explanation: 'Placeholder text. A real explanation comes from your repertoire file.',
-};
+function showProgress({ line, index, total }) {
+  $('line').textContent = line;
+  $('count').textContent = `Move ${index} of ${total}`;
+  $('progress').style.transform = `scaleX(${index / total})`;
+}
 
-for (;;) await drill(ui, position);
+for (;;) {
+  for (const position of positions) {
+    showProgress(position);
+    await drill(ui, position);
+  }
+}

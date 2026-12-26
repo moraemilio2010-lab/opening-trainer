@@ -1,0 +1,26 @@
+{
+  "name": "Placeholder",
+  "color": "white",
+  "start": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+  "root": "a",
+  "nodes": {
+    "a": {
+      "move": "e4",
+      "explanation": "Placeholder A. Not chess advice. Your repertoire file replaces this.",
+      "replies": [
+        { "move": "Kd7", "node": "b" },
+        { "move": "Kf7", "node": "c" }
+      ]
+    },
+    "b": {
+      "move": "Kd2",
+      "explanation": "Placeholder B, first branch. Not chess advice.",
+      "replies": []
+    },
+    "c": {
+      "move": "Kf2",
+      "explanation": "Placeholder C, second branch. Not chess advice.",
+      "replies": []
+    }
+  }
+}
