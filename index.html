@@ -20,11 +20,21 @@
       </header>
       <section class="stage">
         <div id="frame"><div id="board"></div></div>
-        <div id="summary" hidden>
+        <div id="summary" class="card" hidden>
           <p id="score"></p>
           <p id="outcome" class="label"></p>
           <ul id="missed"></ul>
           <button id="again" type="button">Next session</button>
+          <button id="check" type="button">Check my games</button>
+        </div>
+        <div id="report" class="card" hidden>
+          <p id="headline"></p>
+          <p id="scope" class="label" aria-live="polite"></p>
+          <div id="findings"></div>
+          <div class="buttons">
+            <button id="earlier" type="button">Earlier month</button>
+            <button id="back" type="button">Back</button>
+          </div>
         </div>
       </section>
     </main>

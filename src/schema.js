@@ -1,88 +1,76 @@
-// PROVISIONAL SCHEMA. CLAUDE.md was not available when this was written, so the
-// file format below is an assumption, not the documented one. This is the only
-// module that knows the format: to change it, change this file and the fixture.
+// The repertoire file format. This is the only module that reads it.
 //
-//   {
-//     "name": "...", "color": "white" | "black",
-//     "start": FEN (optional, default is the initial position),
-//     "root": node id,
-//     "nodes": { id: { "move": SAN, "explanation": "...",
-//                      "replies": [{ "move": SAN, "node": id }] } }
-//   }
+//   { "id", "name", "color": "white" | "black",
+//     "reachedBy": [[SAN, ...], ...],   move sequences that enter the opening
+//     "nodes": [{ "fen",                a position where you are to move
+//                 "play": SAN,          the correct move
+//                 "why",                shown after answering
+//                 "replies": { SAN: FEN } }] }   opponent's move -> next position
 //
-// A node is a position where you are to move. `replies` are the opponent's
-// answers to your move, each leading to the next node.
+// A reply may lead to a FEN with no node: the preparation ends there.
 
-import { Chess, DEFAULT_POSITION } from 'chess.js';
+import { Chess } from 'chess.js';
 
-/** The FEN without move counters, so progress is tied to the position itself. */
-const positionId = (fen) => fen.split(' ').slice(0, 4).join(' ');
+/** The FEN without move counters, so transpositions count as one position. */
+export const positionId = (fen) => fen.split(' ').slice(0, 4).join(' ');
 
 /**
- * Turn one repertoire file into drillable positions, in line order.
- * A line is a path from the root to a leaf. A position shared by several lines
- * is returned once, counted as part of the first. Throws on any bad data.
+ * Returns { id, name, color, reachedBy, positions }, with positions in line
+ * order. A line is a path through the nodes until no reply has a node. A
+ * position shared by several lines appears once, counted as part of the first.
+ * Throws on bad data; it never repairs anything.
  */
-export function readRepertoire(id, data) {
+export function readRepertoire(data) {
+  const { id, name, color, reachedBy } = data;
   const fail = (where, message) => {
     throw new Error(`${id}: ${where}: ${message}`);
   };
-  if (data.color !== 'white' && data.color !== 'black') fail('color', 'must be "white" or "black"');
+  if (!id || !name) fail('file', 'needs an id and a name');
+  if (color !== 'white' && color !== 'black') fail('color', 'must be "white" or "black"');
+  if (!Array.isArray(reachedBy)) fail('reachedBy', 'must be a list');
 
   const play = (fen, san, where) => {
     try {
       return new Chess(fen).move(san);
     } catch {
-      return fail(where, `illegal move ${JSON.stringify(san)} in ${fen}`);
+      return fail(where, `illegal move ${JSON.stringify(san)}`);
     }
   };
 
-  const positions = new Map();
-  const reached = new Set();
-
-  function walk(nodeId, fen, lead, path) {
-    const node = data.nodes?.[nodeId];
-    const where = `node "${nodeId}"`;
-    if (!node) fail(where, 'does not exist');
-    if (path.some((p) => p.nodeId === nodeId)) fail(where, 'is reached from itself');
-    if (typeof node.explanation !== 'string' || !node.explanation) fail(where, 'has no explanation');
-    if (new Chess(fen).turn() !== data.color[0]) fail(where, `it is not ${data.color}'s turn`);
-    reached.add(nodeId);
-
-    const mine = play(fen, node.move, where);
-    const step = {
-      nodeId,
-      key: `${id}|${positionId(fen)}`,
-      fen,
-      lead,
-      move: mine.san,
-      explanation: node.explanation,
-      orientation: data.color,
-      line: data.name ?? id,
-    };
-    const line = [...path, step];
-
-    const replies = node.replies ?? [];
-    for (const reply of replies) {
-      const theirs = play(mine.after, reply.move, `${where} reply`);
-      walk(reply.node, theirs.after, { fen: mine.after, lastMove: [theirs.from, theirs.to] }, line);
-    }
-
-    if (replies.length === 0) {
-      line.forEach((p, i) => {
-        const known = positions.get(p.key);
-        if (!known) positions.set(p.key, { ...p, index: i + 1, total: line.length });
-        else if (known.move !== p.move) {
-          fail(`node "${p.nodeId}"`, `plays ${p.move}, but node "${known.nodeId}" plays ${known.move} in the same position`);
-        }
-      });
-    }
+  // Check every node on its own, and link it to the nodes its replies lead to.
+  const nodes = new Map();
+  for (const { fen, play: san, why, replies } of data.nodes) {
+    const where = `node ${fen}`;
+    const pos = positionId(fen);
+    if (nodes.has(pos)) fail(where, 'appears twice');
+    if (typeof why !== 'string' || !why) fail(where, 'has no "why"');
+    if (new Chess(fen).turn() !== color[0]) fail(where, `it is not ${color}'s turn`);
+    const mine = play(fen, san, where);
+    const next = Object.entries(replies ?? {}).map(([reply, target]) => {
+      const theirs = play(mine.after, reply, `${where} reply`);
+      if (positionId(theirs.after) !== positionId(target)) fail(where, `reply ${reply} does not lead to ${target}`);
+      return { pos: positionId(target), lead: { fen: mine.after, lastMove: [theirs.from, theirs.to] } };
+    });
+    nodes.set(pos, { fen, move: mine.san, why, next });
   }
 
-  walk(data.root, data.start ?? DEFAULT_POSITION, undefined, []);
+  const positions = new Map();
+  function walk(pos, lead, path) {
+    if (path.some((p) => p.pos === pos)) fail(`node ${pos}`, 'is reached from itself');
+    const { fen, move, why, next } = nodes.get(pos);
+    const line = [...path, { pos, fen, move, explanation: why, lead }];
+    const known = next.filter((n) => nodes.has(n.pos));
+    for (const n of known) walk(n.pos, n.lead, line);
+    if (known.length) return;
+    line.forEach((p, i) => {
+      if (positions.has(p.pos)) return;
+      positions.set(p.pos, { ...p, key: `${id}|${p.pos}`, orientation: color, line: name, index: i + 1, total: line.length });
+    });
+  }
 
-  const orphans = Object.keys(data.nodes).filter((n) => !reached.has(n));
-  if (orphans.length) fail('nodes', `never reached: ${orphans.join(', ')}`);
+  const targets = new Set([...nodes.values()].flatMap((n) => n.next.map((x) => x.pos)));
+  for (const pos of nodes.keys()) if (!targets.has(pos)) walk(pos, undefined, []);
+  if (positions.size !== nodes.size) fail('nodes', 'some are only reached from themselves');
 
-  return [...positions.values()];
+  return { id, name, color, reachedBy, positions: [...positions.values()] };
 }

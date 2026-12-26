@@ -222,13 +222,13 @@ cg-board square.answer {
   box-shadow: inset 0 0 0 3px var(--correct);
 }
 
-/* ---- summary, shown in place of the board ---- */
+/* ---- summary and game report, shown in place of the board ---- */
 
 [hidden] {
   display: none !important;
 }
 
-#summary {
+.card {
   position: absolute;
   inset: 0;
   display: flex;
@@ -238,7 +238,8 @@ cg-board square.answer {
   background: var(--surface);
 }
 
-#score {
+#score,
+#headline {
   font-size: 28px;
   line-height: 36px;
 }
@@ -263,7 +264,8 @@ cg-board square.answer {
   color: var(--correct);
 }
 
-#again {
+.card button {
+  flex: none;
   height: 52px;
   border: 0;
   border-radius: 8px;
@@ -274,13 +276,51 @@ cg-board square.answer {
   transition: background var(--ease);
 }
 
-#again:active {
+.card button:active {
   background: var(--square-light);
 }
 
-#again:focus-visible {
+.card button:focus-visible {
   outline: 2px solid var(--muted);
   outline-offset: 2px;
+}
+
+.card button:disabled {
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.card .buttons button {
+  flex: 1;
+}
+
+#findings {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#findings p {
+  margin-top: 8px;
+}
+
+#findings .played {
+  color: var(--wrong);
+}
+
+#findings .prep {
+  color: var(--correct);
+}
+
+#findings a {
+  display: block;
+  padding: 8px 0;
+  color: var(--muted);
+  text-underline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

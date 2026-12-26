@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextDue, pickSession, review, today } from '../src/srs.js';
+import { nextDue, pickSession, review, shouldDrop, today } from '../src/srs.js';
 
 const make = (n) => Array.from({ length: n }, (_, i) => ({ key: `p${i}` }));
 
 test('correct answers climb the boxes, a miss resets', () => {
   let card;
   const seen = [];
-  for (let i = 0; i < 5; i++) seen.push((card = review(card, true, 100)));
+  for (let i = 0; i < 5; i++) seen.push((card = review(card, true, 100, 5)));
   assert.deepEqual(seen.map((c) => [c.box, c.due - 100]), [[2, 1], [3, 3], [4, 7], [5, 21], [5, 21]]);
-  assert.deepEqual(review(card, false, 100), { box: 1, due: 100 });
+  assert.deepEqual(review(card, false, 100, 6), { box: 1, due: 100, at: 6 });
 });
 
 test('a session is capped at 15, misses first, in repertoire order', () => {
@@ -32,4 +32,11 @@ test('the day turns over at 4am local time', () => {
   const evening = today(new Date(2026, 5, 10, 23, 30));
   assert.equal(today(new Date(2026, 5, 11, 1, 0)), evening);
   assert.equal(today(new Date(2026, 5, 11, 5, 0)), evening + 1);
+});
+
+test('a game only drops a position that was not drilled since', () => {
+  assert.equal(shouldDrop(undefined, 50), true);
+  assert.equal(shouldDrop({ box: 3, due: 9 }, 50), true);
+  assert.equal(shouldDrop({ box: 3, due: 9, at: 40 }, 50), true);
+  assert.equal(shouldDrop({ box: 3, due: 9, at: 60 }, 50), false);
 });

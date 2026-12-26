@@ -1,9 +1,10 @@
 import './style.css';
 import { createBoard } from './board.js';
 import { drill } from './drill.js';
-import { positions } from './repertoire.js';
+import { positions, repertoires } from './repertoire.js';
+import { initReport } from './report.js';
 import { loadCards, saveCards } from './progress.js';
-import { nextDue, pickSession, review, today } from './srs.js';
+import { nextDue, pickSession, review, shouldDrop, today } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -36,7 +37,7 @@ async function runSession(session) {
     showProgress(position);
     $('session').textContent = `${i + 1} of ${session.length}`;
     await drill(ui, position, (correct) => {
-      cards[position.key] = review(cards[position.key], correct, today());
+      cards[position.key] = review(cards[position.key], correct, today(), Date.now());
       saved = saveCards(cards);
       if (!correct) missed.push(position);
     });
@@ -48,7 +49,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function nextText(days) {
   if (days === null) return 'No positions loaded';
-  if (days === 0) return 'More due now';
+  if (days === 0) return 'Due now';
   return `Next review in ${plural(days, 'day')}`;
 }
 
@@ -56,6 +57,7 @@ function nextText(days) {
 function showSummary(session, missed) {
   const days = nextDue(positions, cards, today());
   $('frame').hidden = true;
+  $('report').hidden = true;
   $('summary').hidden = false;
 
   $('line').textContent = session.length ? 'Session complete' : '';
@@ -68,7 +70,9 @@ function showSummary(session, missed) {
 
   $('score').textContent = session.length
     ? `${session.length - missed.length} of ${session.length} correct`
-    : 'Nothing due';
+    : days === 0
+      ? `${pickSession(positions, cards, today()).length} to drill`
+      : 'Nothing due';
   $('outcome').textContent = missed.length
     ? `${missed.length} missed · back in the next session`
     : nextText(days);
@@ -98,5 +102,7 @@ document.addEventListener('visibilitychange', () => {
     $('again').hidden = nextDue(positions, cards, today()) !== 0;
   }
 });
+
+initReport({ repertoires, cards, onDrop: () => (saved = saveCards(cards)), onBack: () => showSummary([], []) });
 
 start();
