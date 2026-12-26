@@ -80,7 +80,7 @@ body {
 
 .track {
   height: 2px;
-  margin: 8px 0 14px;
+  margin: 6px 0 8px;
   background: var(--surface);
 }
 
@@ -117,14 +117,15 @@ body {
   color: var(--wrong);
 }
 
-/* Fixed at three lines, so the board never moves. */
+/* Fixed at five lines, so the board never moves. */
 #explanation {
-  height: 72px;
-  margin: 4px 0 8px;
+  height: 110px;
+  line-height: 22px;
+  margin: 4px 0 6px;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 5;
 }
 
 /* ---- board ---- */

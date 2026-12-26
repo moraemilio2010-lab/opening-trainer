@@ -13,7 +13,7 @@ for (const file of files) {
     const { positions } = readRepertoire(JSON.parse(readFileSync(new URL(file, dir), 'utf8')));
     console.log(`${file}: ${positions.length} positions`);
     for (const p of positions) {
-      if (p.explanation.length > 110) console.warn(`  node "${p.fen}": explanation may not fit on a phone (${p.explanation.length} characters)`);
+      if (p.explanation.length > 190) console.warn(`  node "${p.fen}": explanation may not fit on a phone (${p.explanation.length} characters)`);
     }
   } catch (error) {
     failed = true;

@@ -29,41 +29,53 @@ function replay(sans) {
 }
 
 /**
- * For each repertoire, sort the player's games that entered it into:
+ * Sorts the player's games into one report per repertoire:
  *   divergences  the player left book: { game, position, moveNumber, played }
  *   followed     every known position was answered with the prepared move
- *   uncovered    no position of the game is in the repertoire
- * Positions are matched by board, so a transposition back into book counts.
+ *   uncovered    the game entered the opening, but no position of it is known
+ * Several repertoires can share a move order. Each game is judged once, by the
+ * one that knows its earliest position. Positions are matched by board, so a
+ * transposition back into book counts.
  */
 export function compareGames(games, repertoires, player = PLAYER) {
-  const mine = games
-    .filter((g) => g.rules === 'chess' && g.initial_setup === DEFAULT_POSITION)
-    .map((g) => ({ game: g, color: ['white', 'black'].find((c) => g[c].username.toLowerCase() === player) }))
-    .filter((g) => g.color)
-    .map((g) => ({ ...g, sans: readSans(g.game.pgn) }));
+  const books = repertoires.map(({ name, color, reachedBy, positions }) => ({
+    color,
+    reachedBy,
+    positions: new Map(positions.map((p) => [p.pos, p])),
+    report: { name, reached: 0, divergences: [], followed: [], uncovered: [] },
+  }));
 
-  return repertoires.map(({ name, color, reachedBy, positions }) => {
-    const book = new Map(positions.map((p) => [p.pos, p]));
-    const report = { name, reached: 0, divergences: [], followed: [], uncovered: [] };
+  for (const game of games) {
+    if (game.rules !== 'chess' || game.initial_setup !== DEFAULT_POSITION) continue;
+    const color = ['white', 'black'].find((c) => game[c].username.toLowerCase() === player);
+    const sans = readSans(game.pgn);
+    const entered = books.filter(
+      (b) => b.color === color && b.reachedBy.some((line) => line.every((san, i) => sans[i] === san)),
+    );
+    if (!entered.length) continue;
 
-    for (const { game, sans, color: played } of mine) {
-      if (played !== color) continue;
-      if (!reachedBy.some((line) => line.every((san, i) => sans[i] === san))) continue;
-      report.reached++;
+    const mine = replay(sans)
+      .filter((m) => m.color === color[0])
+      .map((m) => ({ ...m, pos: positionId(m.before) }));
+    const firstKnown = (b) => {
+      const i = mine.findIndex((m) => b.positions.has(m.pos));
+      return i < 0 ? Infinity : i;
+    };
+    const book = entered.reduce((best, b) => (firstKnown(b) < firstKnown(best) ? b : best));
 
-      const known = replay(sans).filter((m) => m.color === color[0] && book.has(positionId(m.before)));
-      const wrong = known.find((m) => m.san !== book.get(positionId(m.before)).move);
-      if (wrong) {
-        report.divergences.push({
-          game,
-          position: book.get(positionId(wrong.before)),
-          moveNumber: Number(wrong.before.split(' ')[5]),
-          played: wrong.san,
-        });
-      } else (known.length ? report.followed : report.uncovered).push(game);
-    }
-    return report;
-  });
+    const known = mine.filter((m) => book.positions.has(m.pos));
+    const wrong = known.find((m) => m.san !== book.positions.get(m.pos).move);
+    book.report.reached++;
+    if (wrong) {
+      book.report.divergences.push({
+        game,
+        position: book.positions.get(wrong.pos),
+        moveNumber: Number(wrong.before.split(' ')[5]),
+        played: wrong.san,
+      });
+    } else (known.length ? book.report.followed : book.report.uncovered).push(game);
+  }
+  return books.map((b) => b.report);
 }
 
 /** Divergences with the same position and the same move, most frequent first. */

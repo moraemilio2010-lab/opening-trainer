@@ -54,3 +54,18 @@ test('ignores other openings, colours and variants', () => {
   );
   assert.equal(report.reached, 0);
 });
+
+test('a game in two repertoires is judged once, by the one that knows it earliest', () => {
+  const special = readRepertoire({
+    id: 's', name: 'Special', color: 'black', reachedBy: [['b3']],
+    nodes: [{ fen: after('b3'), play: 'h5', why: 'x', replies: {} }],
+  });
+  const games = [game('1. b3 1... a6 2. a3 2... b6 *'), game('1. b3 1... h5 *'), game('1. a3 1... a6 *')];
+  for (const order of [[repertoire, special], [special, repertoire]]) {
+    const reports = compareGames(games, order);
+    const of = (name) => reports.find((r) => r.name === name);
+    assert.deepEqual([of('Test').reached, of('Test').followed.length], [1, 1]);
+    assert.deepEqual([of('Special').reached, of('Special').followed.length], [2, 1]);
+    assert.equal(of('Special').divergences[0].played, 'a6');
+  }
+});
