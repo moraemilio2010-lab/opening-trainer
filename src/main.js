@@ -2,6 +2,8 @@ import './style.css';
 import { createBoard } from './board.js';
 import { drill } from './drill.js';
 import { positions } from './repertoire.js';
+import { loadCards, saveCards } from './progress.js';
+import { nextDue, pickSession, review, today } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,9 +25,78 @@ function showProgress({ line, index, total }) {
   $('progress').style.transform = `scaleX(${index / total})`;
 }
 
-for (;;) {
-  for (const position of positions) {
+const cards = loadCards();
+let saved = true;
+
+async function runSession(session) {
+  $('summary').hidden = true;
+  $('frame').hidden = false;
+  const missed = [];
+  for (const [i, position] of session.entries()) {
     showProgress(position);
-    await drill(ui, position);
+    $('session').textContent = `${i + 1} of ${session.length}`;
+    await drill(ui, position, (correct) => {
+      cards[position.key] = review(cards[position.key], correct, today());
+      saved = saveCards(cards);
+      if (!correct) missed.push(position);
+    });
   }
+  return missed;
 }
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function nextText(days) {
+  if (days === null) return 'No positions loaded';
+  if (days === 0) return 'More due now';
+  return `Next review in ${plural(days, 'day')}`;
+}
+
+/** Ends a session. `session` is empty when there was nothing to drill. */
+function showSummary(session, missed) {
+  const days = nextDue(positions, cards, today());
+  $('frame').hidden = true;
+  $('summary').hidden = false;
+
+  $('line').textContent = session.length ? 'Session complete' : '';
+  $('count').textContent = '';
+  $('session').textContent = '';
+  $('progress').style.transform = 'scaleX(0)';
+  $('status').className = '';
+  $('status').textContent = '';
+  $('explanation').textContent = saved ? '' : 'This browser is not saving progress. It will be lost when the page closes.';
+
+  $('score').textContent = session.length
+    ? `${session.length - missed.length} of ${session.length} correct`
+    : 'Nothing due';
+  $('outcome').textContent = missed.length
+    ? `${missed.length} missed · back in the next session`
+    : nextText(days);
+  $('missed').replaceChildren(
+    ...missed.map((p) => {
+      const li = document.createElement('li');
+      const san = document.createElement('span');
+      san.className = 'san';
+      san.textContent = p.move;
+      li.append(`${p.line}, move ${p.index}`, san);
+      return li;
+    }),
+  );
+  $('again').hidden = days !== 0;
+}
+
+async function start() {
+  const session = pickSession(positions, cards, today());
+  showSummary(session, session.length ? await runSession(session) : []);
+}
+
+$('again').addEventListener('click', start);
+
+// A page left open overnight should offer what has become due.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !$('summary').hidden && $('again').hidden) {
+    $('again').hidden = nextDue(positions, cards, today()) !== 0;
+  }
+});
+
+start();

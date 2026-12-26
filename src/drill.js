@@ -31,7 +31,7 @@ export async function drill({ board, frame, status, explanation }, position, onA
   const { fen, orientation, move, lead } = position;
   const expected = new Chess(fen).move(move);
 
-  status.className = 'label';
+  status.className = '';
   status.textContent = `${expected.color === 'w' ? 'White' : 'Black'} to move`;
   explanation.textContent = '';
   frame.classList.remove('correct', 'wrong');

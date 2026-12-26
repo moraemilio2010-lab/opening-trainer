@@ -92,13 +92,20 @@ body {
   transition: transform var(--ease);
 }
 
-#status {
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
   height: 18px;
+  white-space: nowrap;
+}
+
+#status {
   transition: color var(--ease);
 }
 
 /* Uppercasing notation would confuse the b-pawn with a bishop. */
-#status .san {
+.san {
   text-transform: none;
 }
 
@@ -213,6 +220,67 @@ cg-board square.oc.move-dest {
 
 cg-board square.answer {
   box-shadow: inset 0 0 0 3px var(--correct);
+}
+
+/* ---- summary, shown in place of the board ---- */
+
+[hidden] {
+  display: none !important;
+}
+
+#summary {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
+  background: var(--surface);
+}
+
+#score {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+#missed {
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+#missed li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+#missed .san {
+  color: var(--correct);
+}
+
+#again {
+  height: 52px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--square-dark);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--ease);
+}
+
+#again:active {
+  background: var(--square-light);
+}
+
+#again:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

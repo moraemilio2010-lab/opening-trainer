@@ -14,12 +14,18 @@
         <div class="meta label"><span id="line"></span><span id="count"></span></div>
         <div class="track"><div id="progress"></div></div>
         <div aria-live="polite">
-          <p id="status" class="label"></p>
+          <p class="row label"><span id="status"></span><span id="session"></span></p>
           <p id="explanation"></p>
         </div>
       </header>
       <section class="stage">
         <div id="frame"><div id="board"></div></div>
+        <div id="summary" hidden>
+          <p id="score"></p>
+          <p id="outcome" class="label"></p>
+          <ul id="missed"></ul>
+          <button id="again" type="button">Next session</button>
+        </div>
       </section>
     </main>
     <script type="module" src="/src/main.js"></script>
