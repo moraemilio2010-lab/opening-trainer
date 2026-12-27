@@ -8,7 +8,8 @@
     "build": "npm run check && vite build",
     "preview": "vite preview",
     "check": "node scripts/check-content.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "mine": "npm install --no-save stockfish@19.0.2 && node scripts/mine-mistakes.js"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

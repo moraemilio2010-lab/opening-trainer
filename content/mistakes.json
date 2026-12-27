@@ -1,0 +1,562 @@
+[
+  {
+    "fen": "rn3rk1/pppb1ppp/8/2b1N1q1/2B2B2/P2P3P/1PP2PP1/RN1Q1RK1 b - - 0 10",
+    "play": "Qxf4",
+    "played": "Qf5",
+    "why": "You played Qf5, and Nxd7 is the strong reply. Winning chances: 42% to 7%. Best was Qxf4 Nxd7 Nxd7.",
+    "before": {
+      "fen": "rn3rk1/pppb1ppp/8/2b1N1q1/2B2n2/P2P3P/1PP2PP1/RNBQ1RK1 w - - 1 10",
+      "move": "Bxf4"
+    },
+    "moveNumber": 10,
+    "gameMoves": 21,
+    "date": "2026-12-27",
+    "game": "https://www.chess.com/game/live/190987348332"
+  },
+  {
+    "fen": "r2q1rk1/pp2bpp1/3p1n1p/2p1P3/2B5/3Q4/PPP2PPP/RNBb2K1 w - - 0 13",
+    "play": "exf6",
+    "played": "Qxd1",
+    "why": "You played Qxd1, and dxe5 is the strong reply. Winning chances: 68% to 18%. Best was exf6 d5 fxe7.",
+    "before": {
+      "fen": "r2q1rk1/pp2bpp1/3p1n1p/2p1P3/2B3b1/3Q4/PPP2PPP/RNBR2K1 b - - 2 12",
+      "move": "Bxd1"
+    },
+    "moveNumber": 13,
+    "gameMoves": 22,
+    "date": "2026-12-26",
+    "game": "https://www.chess.com/game/live/190875595522"
+  },
+  {
+    "fen": "r3k2r/ppq1b1p1/6Qp/3n2B1/8/7P/PP3PP1/R3R1K1 b kq - 1 20",
+    "play": "Kf8",
+    "played": "Kd7",
+    "why": "You played Kd7, and Bxe7 is the strong reply. Winning chances: 50% to 5%. Best was Kf8 Qf5+ Bf6.",
+    "before": {
+      "fen": "r3k2r/ppq1b1p1/4Q2p/3n2B1/8/7P/PP3PP1/R3R1K1 w kq - 0 20",
+      "move": "Qg6+"
+    },
+    "moveNumber": 20,
+    "gameMoves": 29,
+    "date": "2026-12-26",
+    "game": "https://www.chess.com/game/live/190874562392"
+  },
+  {
+    "fen": "r3k2r/ppq1b1p1/6Qp/3n2B1/8/7P/PP3PP1/R3R1K1 b - - 5 22",
+    "play": "Kf8",
+    "played": "Kd8",
+    "why": "You played Kd8, and Bxe7+ is the strong reply. Winning chances: 49% to 4%. Best was Kf8 Qf5+ Bf6.",
+    "before": {
+      "fen": "r3k2r/ppq1b1p1/7p/3n1QB1/8/7P/PP3PP1/R3R1K1 w - - 4 22",
+      "move": "Qg6+"
+    },
+    "moveNumber": 22,
+    "gameMoves": 29,
+    "date": "2026-12-26",
+    "game": "https://www.chess.com/game/live/190874562392"
+  },
+  {
+    "fen": "r1k5/ppq1n1Q1/7p/8/8/7P/PP3PP1/3R2K1 b - - 0 27",
+    "play": "Kb8",
+    "played": "Nf5",
+    "why": "You played Nf5, which allows Qf8+ and mate in 2. Best was Kb8 Qf8+ Nc8.",
+    "before": {
+      "fen": "r1k5/ppq1n1Q1/7p/8/8/7P/PP3PP1/2Rr2K1 w - - 0 27",
+      "move": "Rxd1"
+    },
+    "moveNumber": 27,
+    "gameMoves": 29,
+    "date": "2026-12-26",
+    "game": "https://www.chess.com/game/live/190874562392"
+  },
+  {
+    "fen": "r1b1kb1r/pppn1pp1/7p/nB1P2q1/3Pp3/8/PPPN1PPP/RNBQK2R w KQkq - 2 10",
+    "play": "O-O",
+    "played": "Nf3",
+    "why": "You played Nf3, and Qxg2 is the strong reply. Winning chances: 78% to 21%. Best was O-O Qxd5 Nc3.",
+    "before": {
+      "fen": "r1bqkb1r/pppn1pp1/7p/nB1P4/3Pp3/8/PPPN1PPP/RNBQK2R b KQkq - 1 9",
+      "move": "Qg5"
+    },
+    "moveNumber": 10,
+    "gameMoves": 10,
+    "date": "2026-12-26",
+    "game": "https://www.chess.com/game/live/190817309668"
+  },
+  {
+    "fen": "r1b1kbnr/pp3p1p/3pp1p1/2p1n1q1/2B1P3/2N5/PPPPQPPP/R1B1K2R w KQkq - 0 8",
+    "play": "f4",
+    "played": "d4",
+    "why": "You played d4, and Qxg2 is the strong reply. Winning chances: 39% to 10%. Best was f4 Qxf4 d4.",
+    "before": {
+      "fen": "r1bqkbnr/pp3p1p/3pp1p1/2p1n1N1/2B1P3/2N5/PPPPQPPP/R1B1K2R b KQkq - 3 7",
+      "move": "Qxg5"
+    },
+    "moveNumber": 8,
+    "gameMoves": 21,
+    "date": "2026-12-24",
+    "game": "https://www.chess.com/game/live/190691945610"
+  },
+  {
+    "fen": "2r2rk1/p3bppp/2q1p2P/1p4P1/3P1P2/P1P1Q3/1P6/2KR3R b - - 0 21",
+    "play": "g6",
+    "played": "gxh6",
+    "why": "You played gxh6, and Rxh6 is the strong reply. Winning chances: 78% to 50%. Best was g6 d5 Qb6.",
+    "before": {
+      "fen": "2r2rk1/p3bppp/2q1p3/1p4PP/3P1P2/P1P1Q3/1P6/2KR3R w - - 0 21",
+      "move": "h6"
+    },
+    "moveNumber": 21,
+    "gameMoves": 29,
+    "date": "2026-12-24",
+    "game": "https://www.chess.com/game/live/190689974104"
+  },
+  {
+    "fen": "r1b1kbnr/pppp1ppp/8/4q3/2BnP3/8/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+    "play": "c3",
+    "played": "Qh5",
+    "why": "You played Qh5, and Qxh5 is the strong reply. Winning chances: 44% to 2%. Best was c3 Bd6 g3.",
+    "before": {
+      "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQ1RK1 b kq - 2 5",
+      "move": "Qxe5"
+    },
+    "moveNumber": 6,
+    "gameMoves": 6,
+    "date": "2026-12-24",
+    "game": "https://www.chess.com/game/live/190611823582"
+  },
+  {
+    "fen": "r4rk1/ppp2ppp/1bn2q2/3p4/3P2b1/P1NQ1N2/1PP1BPPP/R4RK1 w - - 3 12",
+    "play": "Nxd5",
+    "played": "Qb5",
+    "why": "You played Qb5, and Bxf3 is the strong reply. Winning chances: 69% to 30%. Best was Nxd5 Qf5 Qxf5.",
+    "before": {
+      "fen": "r4rk1/ppp2ppp/2n2q2/b2p4/3P2b1/P1NQ1N2/1PP1BPPP/R4RK1 b - - 2 11",
+      "move": "Bb6"
+    },
+    "moveNumber": 12,
+    "gameMoves": 14,
+    "date": "2026-12-24",
+    "game": "https://www.chess.com/game/live/190608733816"
+  },
+  {
+    "fen": "rn1qk2r/pp4pp/4bp2/2bNN3/8/5Q2/PPPP1PPP/R1B1K2R w KQkq - 0 10",
+    "play": "Nf4",
+    "played": "Nxf6+",
+    "why": "You played Nxf6+, and Qxf6 is the strong reply. Winning chances: 77% to 20%. Best was Nf4 Qc8 Qh5+.",
+    "before": {
+      "fen": "rn1qk2r/pp3ppp/4b3/2bNN3/8/5Q2/PPPP1PPP/R1B1K2R b KQkq - 0 9",
+      "move": "f6"
+    },
+    "moveNumber": 10,
+    "gameMoves": 34,
+    "date": "2026-12-22",
+    "game": "https://www.chess.com/game/live/190466632448"
+  },
+  {
+    "fen": "r1k5/p6p/8/1p2r1p1/8/P1PR3P/2P2P2/2K1R3 b - - 1 26",
+    "play": "Rxe1+",
+    "played": "Rf5",
+    "why": "You played Rf5, and Re7 is the strong reply. Winning chances: 89% to 21%. Best was Rxe1+ Kb2 Rb8.",
+    "before": {
+      "fen": "r1k5/p6p/8/1p2r1p1/8/P1PR3P/2P2P2/2K4R w - - 0 26",
+      "move": "Re1"
+    },
+    "moveNumber": 26,
+    "gameMoves": 34,
+    "date": "2026-12-22",
+    "game": "https://www.chess.com/game/live/190465620366"
+  },
+  {
+    "fen": "r7/p6R/8/kR4p1/2P5/r6P/2P5/2K5 b - - 0 33",
+    "play": "Ka4",
+    "played": "Ka6",
+    "why": "You played Ka6, which allows Rh6#. Best was Ka4 Rh6 a6.",
+    "before": {
+      "fen": "r7/p6R/8/kp1R2p1/2P5/r6P/2P5/2K5 w - - 0 33",
+      "move": "Rxb5+"
+    },
+    "moveNumber": 33,
+    "gameMoves": 34,
+    "date": "2026-12-22",
+    "game": "https://www.chess.com/game/live/190465620366"
+  },
+  {
+    "fen": "r2q1rk1/5pb1/3p3p/p5p1/Ppn1P3/1P2Q2P/3BNPP1/R4RK1 w - - 2 21",
+    "play": "bxc4",
+    "played": "Qd3",
+    "why": "You played Qd3, and Nxd2 is the strong reply. Winning chances: 86% to 29%. Best was bxc4 Bxa1 Rxa1.",
+    "before": {
+      "fen": "r2q1rk1/5pb1/3p3p/p3n1p1/Pp2P3/1P2Q2P/3BNPP1/R4RK1 b - - 1 20",
+      "move": "Nc4"
+    },
+    "moveNumber": 21,
+    "gameMoves": 45,
+    "date": "2026-12-22",
+    "game": "https://www.chess.com/game/live/190454644762"
+  },
+  {
+    "fen": "3k4/R4prp/7r/3P4/2Rn1P2/8/PP3K1P/3N4 b - - 8 32",
+    "play": "Rxh2+",
+    "played": "Nf5",
+    "why": "You played Nf5, and Rb4 is the strong reply. Winning chances: 50% to 21%. Best was Rxh2+ Kf1 Rh1+.",
+    "before": {
+      "fen": "3k4/R4prp/7r/3P4/3n1P2/8/PP3K1P/2RN4 w - - 7 32",
+      "move": "Rc4"
+    },
+    "moveNumber": 32,
+    "gameMoves": 46,
+    "date": "2026-12-21",
+    "game": "https://www.chess.com/game/live/190297938264"
+  },
+  {
+    "fen": "r2q1rk1/1pp3pp/3bpp2/p2p1b1Q/3P1BN1/P1NPP3/1P3PPP/R3R1K1 b - - 1 13",
+    "play": "Bg6",
+    "played": "g6",
+    "why": "You played g6, and Nh6+ is the strong reply. Winning chances: 31% to 11%. Best was Bg6 Qh4 h5.",
+    "before": {
+      "fen": "r2q1rk1/1pp3pp/3bpp2/p2pNb1Q/3P1B2/P1NPP3/1P3PPP/R3R1K1 w - - 0 13",
+      "move": "Ng4"
+    },
+    "moveNumber": 13,
+    "gameMoves": 43,
+    "date": "2026-12-21",
+    "game": "https://www.chess.com/game/live/190297232378"
+  },
+  {
+    "fen": "r2r3k/3Q3p/1p5n/p3Pp1P/Rq1N1P2/1P6/2B5/3K3R b - - 2 30",
+    "play": "Rxd7",
+    "played": "Qxa4",
+    "why": "You played Qxa4, and Qxa4 is the strong reply. Winning chances: 89% to 6%. Best was Rxd7 Rxb4 axb4.",
+    "before": {
+      "fen": "r2r3k/3Q3p/1p5n/p3Pp1P/1q1N1P2/1P6/2B5/R2K3R w - - 1 30",
+      "move": "Ra4"
+    },
+    "moveNumber": 30,
+    "gameMoves": 31,
+    "date": "2026-12-20",
+    "game": "https://www.chess.com/game/live/190276344128"
+  },
+  {
+    "fen": "r3kbnr/pp2pppp/1q6/3pP3/3n1P2/3QB3/PP4PP/RN2KB1R b KQkq - 3 10",
+    "play": "Nc2+",
+    "played": "Nf3+",
+    "why": "You played Nf3+, and gxf3 is the strong reply. Winning chances: 64% to 14%. Best was Nc2+ Qxc2 Qxe3+.",
+    "before": {
+      "fen": "r3kbnr/pp2pppp/1q6/3pP3/3n1P2/3Q4/PP4PP/RNB1KB1R w KQkq - 2 10",
+      "move": "Be3"
+    },
+    "moveNumber": 10,
+    "gameMoves": 16,
+    "date": "2026-12-20",
+    "game": "https://www.chess.com/game/live/190275594666"
+  },
+  {
+    "fen": "r3r1k1/p4p2/3p2pp/1N2b3/3p4/1P1B3P/P4PP1/4RK2 w - - 4 24",
+    "play": "Nc7",
+    "played": "g3",
+    "why": "You played g3, and d5 is the strong reply. Winning chances: 50% to 18%. Best was Nc7 Rec8 Nxa8.",
+    "before": {
+      "fen": "r4rk1/p4p2/3p2pp/1N2b3/3p4/1P1B3P/P4PP1/4RK2 b - - 3 23",
+      "move": "Rfe8"
+    },
+    "moveNumber": 24,
+    "gameMoves": 47,
+    "date": "2026-12-20",
+    "game": "https://www.chess.com/game/live/190251574604"
+  },
+  {
+    "fen": "r3r1k1/p4p2/3p3p/1N2b1p1/3p4/1P1B2PP/P4P2/4RK2 w - - 0 25",
+    "play": "Nc7",
+    "played": "f4",
+    "why": "You played f4, and gxf4 is the strong reply. Winning chances: 52% to 18%. Best was Nc7 Kf8 Nxa8.",
+    "before": {
+      "fen": "r3r1k1/p4p2/3p2pp/1N2b3/3p4/1P1B2PP/P4P2/4RK2 b - - 0 24",
+      "move": "g5"
+    },
+    "moveNumber": 25,
+    "gameMoves": 47,
+    "date": "2026-12-20",
+    "game": "https://www.chess.com/game/live/190251574604"
+  },
+  {
+    "fen": "2kr1bnr/Qp2pppp/8/3qP3/8/5P2/P4P1P/1RB1K2R b K - 0 17",
+    "play": "Qd1#",
+    "played": "Qxe5+",
+    "why": "You played Qxe5+, and Be3 is the strong reply. Winning chances: 100% to 50%. You had mate in 1: Qd1#.",
+    "before": {
+      "fen": "2kr1bnr/pp2pppp/8/3qP3/3Q4/5P2/P4P1P/1RB1K2R w K - 0 17",
+      "move": "Qxa7"
+    },
+    "moveNumber": 17,
+    "gameMoves": 46,
+    "date": "2026-12-19",
+    "game": "https://www.chess.com/game/live/190147336814"
+  },
+  {
+    "fen": "r4rk1/pp3ppp/1q2pn2/3p1N2/B2n1N2/8/PPP2PPP/R2Q1RK1 b - - 0 14",
+    "play": "Nxf5",
+    "played": "exf5",
+    "why": "You played exf5, and c3 is the strong reply. Winning chances: 73% to 52%. Best was Nxf5 Nd3 Rfc8.",
+    "before": {
+      "fen": "r4rk1/pp3ppp/1q1Npn2/3p1b2/B2n1N2/8/PPP2PPP/R2Q1RK1 w - - 0 14",
+      "move": "Nxf5"
+    },
+    "moveNumber": 14,
+    "gameMoves": 39,
+    "date": "2026-12-19",
+    "game": "https://www.chess.com/game/live/190143409978"
+  },
+  {
+    "fen": "r1b2b1r/ppp3pp/4k3/3qp3/3n4/2N2Q2/PPPP1PPP/R1B1K2R w KQ - 0 10",
+    "play": "Qxd5+",
+    "played": "Nxd5",
+    "why": "You played Nxd5, and Nxf3+ is the strong reply. Winning chances: 94% to 12%. Best was Qxd5+ Kf6 Ne4+.",
+    "before": {
+      "fen": "r1bq1b1r/ppp3pp/4k3/3Bp3/3n4/2N2Q2/PPPP1PPP/R1B1K2R b KQ - 0 9",
+      "move": "Qxd5"
+    },
+    "moveNumber": 10,
+    "gameMoves": 60,
+    "date": "2026-12-18",
+    "game": "https://www.chess.com/game/live/190054207964"
+  },
+  {
+    "fen": "2kr3r/p1p2pp1/1bpp1q2/4p3/1P2P3/P1NP3p/2PQKP2/R1B2R2 w - - 3 19",
+    "play": "Qg5",
+    "played": "f3",
+    "why": "You played f3, and h2 is the strong reply. Winning chances: 59% to 9%. Best was Qg5 Qe6 Qf5.",
+    "before": {
+      "fen": "r3k2r/p1p2pp1/1bpp1q2/4p3/1P2P3/P1NP3p/2PQKP2/R1B2R2 b kq - 2 18",
+      "move": "O-O-O"
+    },
+    "moveNumber": 19,
+    "gameMoves": 22,
+    "date": "2026-12-12",
+    "game": "https://www.chess.com/game/live/189432194478"
+  },
+  {
+    "fen": "r4rk1/5p2/pqp1pQ1p/3p4/8/2P4P/PP3PP1/4RRK1 b - - 0 19",
+    "play": "Kh7",
+    "played": "Rfb8",
+    "why": "You played Rfb8, and Qxh6 is the strong reply. Winning chances: 44% to 6%. Best was Kh7 Re5 Qd8.",
+    "before": {
+      "fen": "r4rk1/5p2/pqp1pp1p/3p4/8/2P2Q1P/PP3PP1/4RRK1 w - - 0 19",
+      "move": "Qxf6"
+    },
+    "moveNumber": 19,
+    "gameMoves": 29,
+    "date": "2026-12-12",
+    "game": "https://www.chess.com/game/live/189431575322"
+  },
+  {
+    "fen": "r3k1nr/1p3p1p/p3p1p1/3pb1B1/5N2/6QP/P1q2PP1/1RR3K1 b kq - 1 17",
+    "play": "Qf5",
+    "played": "Bxf4",
+    "why": "You played Bxf4, and Bxf4 is the strong reply. Winning chances: 66% to 12%. Best was Qf5 Rxb7 h6.",
+    "before": {
+      "fen": "r3k1nr/1p3p1p/p3p1p1/3pb1B1/5N2/6QP/P1q2PP1/1R3RK1 w kq - 0 17",
+      "move": "Rfc1"
+    },
+    "moveNumber": 17,
+    "gameMoves": 23,
+    "date": "2026-12-10",
+    "game": "https://www.chess.com/game/live/189193066008"
+  },
+  {
+    "fen": "r3k1nr/1p3p1p/p3p1p1/3p2B1/5Q2/7P/P1q2PP1/1RR3K1 b kq - 0 18",
+    "play": "Qf5",
+    "played": "Qxa2",
+    "why": "You played Qxa2, and Rxb7 is the strong reply. Winning chances: 37% to 0%. Best was Qf5 Qe3 h6.",
+    "before": {
+      "fen": "r3k1nr/1p3p1p/p3p1p1/3p2B1/5b2/6QP/P1q2PP1/1RR3K1 w kq - 0 18",
+      "move": "Qxf4"
+    },
+    "moveNumber": 18,
+    "gameMoves": 23,
+    "date": "2026-12-10",
+    "game": "https://www.chess.com/game/live/189193066008"
+  },
+  {
+    "fen": "5rr1/pp1k2p1/3pb3/3p3p/1P3PnP/P1R1P2B/3NK3/7R b - - 4 28",
+    "play": "d4",
+    "played": "Nh6",
+    "why": "You played Nh6, and Rd3 is the strong reply. Winning chances: 76% to 52%. Best was d4 Rd3 dxe3.",
+    "before": {
+      "fen": "5rr1/pp1k2p1/3pb3/3p3p/1P3PnP/P1R1P3/3NK1B1/7R w - - 3 28",
+      "move": "Bh3"
+    },
+    "moveNumber": 28,
+    "gameMoves": 61,
+    "date": "2026-12-09",
+    "game": "https://www.chess.com/game/live/189181798112"
+  },
+  {
+    "fen": "r1b1kbnr/ppp1qppp/8/3PN3/2Bn4/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+    "play": "O-O",
+    "played": "c3",
+    "why": "You played c3, and Qxe5+ is the strong reply. Winning chances: 83% to 28%. Best was O-O Nxc2 Nd3.",
+    "before": {
+      "fen": "r1bqkbnr/ppp2ppp/8/3PN3/2Bn4/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+      "move": "Qe7"
+    },
+    "moveNumber": 6,
+    "gameMoves": 7,
+    "date": "2026-12-09",
+    "game": "https://www.chess.com/game/live/189097730258"
+  },
+  {
+    "fen": "1r4k1/Q4pp1/4pn1p/8/2rP1q2/P4N2/1P3PPP/3R1RK1 w - - 0 25",
+    "play": "Ne5",
+    "played": "b4",
+    "why": "You played b4, and Rcc8 is the strong reply. Winning chances: 88% to 63%. Best was Ne5 Rf8 Nxc4.",
+    "before": {
+      "fen": "1rr3k1/Q4pp1/4pn1p/8/2PP1q2/P4N2/1P3PPP/3R1RK1 b - - 0 24",
+      "move": "Rxc4"
+    },
+    "moveNumber": 25,
+    "gameMoves": 42,
+    "date": "2026-12-08",
+    "game": "https://www.chess.com/game/live/189088364702"
+  },
+  {
+    "fen": "2k2r2/B1pR1ppp/4p3/1p2N3/2p2P2/PnP3P1/4P2P/6K1 b - - 0 20",
+    "play": "f6",
+    "played": "Kb7",
+    "why": "You played Kb7, and Be3 is the strong reply. Winning chances: 37% to 16%. Best was f6 Rxg7 fxe5.",
+    "before": {
+      "fen": "2k2r2/B1pR1ppp/4p3/1p2N3/2p5/PnP3P1/4PP1P/6K1 w - - 0 20",
+      "move": "f4"
+    },
+    "moveNumber": 20,
+    "gameMoves": 47,
+    "date": "2026-12-05",
+    "game": "https://www.chess.com/game/live/188829830858"
+  },
+  {
+    "fen": "8/1kp2PRp/8/2B1N3/2p4P/2r3P1/2n4K/1q6 b - - 0 31",
+    "play": "Ne3",
+    "played": "Rxg3",
+    "why": "You played Rxg3, and Rxg3 is the strong reply. Winning chances: 92% to 8%. Best was Ne3 Bxe3 Qc2+.",
+    "before": {
+      "fen": "8/1kp3Rp/5P2/2B1N3/2p4P/2r3P1/2n4K/1q6 w - - 0 31",
+      "move": "f7"
+    },
+    "moveNumber": 31,
+    "gameMoves": 47,
+    "date": "2026-12-05",
+    "game": "https://www.chess.com/game/live/188829830858"
+  },
+  {
+    "fen": "r4rk1/pp2bppp/2p5/5qP1/2P1P3/P3BbRP/1P1QNP2/2KR4 b - - 0 20",
+    "play": "Bxe4",
+    "played": "Qxe4",
+    "why": "You played Qxe4, and Nc3 is the strong reply. Winning chances: 54% to 13%. Best was Bxe4 Qd7 Rfe8.",
+    "before": {
+      "fen": "r4rk1/pp2bppp/2p5/5qP1/2P1p3/P2PBbRP/1P1QNP2/2KR4 w - - 0 20",
+      "move": "dxe4"
+    },
+    "moveNumber": 20,
+    "gameMoves": 67,
+    "date": "2026-11-29",
+    "game": "https://www.chess.com/game/live/188261861104"
+  },
+  {
+    "fen": "r3r1k1/ppp3pp/2n1bp2/q2Pp3/1bP5/1P3N2/P2BQPPP/1K1R1B1R b - - 0 14",
+    "play": "Bf5+",
+    "played": "Nd4",
+    "why": "You played Nd4, and Nxd4 is the strong reply. Winning chances: 87% to 13%. Best was Bf5+ Ka1 Bc2.",
+    "before": {
+      "fen": "r3r1k1/ppp3pp/2n1bp2/q3p3/1bPP4/1P3N2/P2BQPPP/1K1R1B1R w - - 1 14",
+      "move": "d5"
+    },
+    "moveNumber": 14,
+    "gameMoves": 18,
+    "date": "2026-11-28",
+    "game": "https://www.chess.com/game/live/188226674170"
+  },
+  {
+    "fen": "2k5/ppp4p/6p1/5p2/4p3/1PPr3P/P2PK1P1/5R2 w - - 0 24",
+    "play": "g4",
+    "played": "h4",
+    "why": "You played h4, and h5 is the strong reply. Winning chances: 45% to 22%. Best was g4 Rd5 Rf4.",
+    "before": {
+      "fen": "2k5/ppp4p/5pp1/8/4p3/1PPr3P/P2PK1P1/5R2 b - - 1 23",
+      "move": "f5"
+    },
+    "moveNumber": 24,
+    "gameMoves": 68,
+    "date": "2026-11-27",
+    "game": "https://www.chess.com/game/live/188101866108"
+  },
+  {
+    "fen": "8/8/7R/2Pk4/1K6/8/8/r7 w - - 7 65",
+    "play": "Rd6+",
+    "played": "c6",
+    "why": "You played c6, and Rb1+ is the strong reply. Winning chances: 85% to 50%. Best was Rd6+ Ke5 Kb5.",
+    "before": {
+      "fen": "8/8/2k4R/2P5/1K6/8/8/r7 b - - 6 64",
+      "move": "Kd5"
+    },
+    "moveNumber": 65,
+    "gameMoves": 68,
+    "date": "2026-11-27",
+    "game": "https://www.chess.com/game/live/188101866108"
+  },
+  {
+    "fen": "r1b1k2r/ppp2p2/3p1p1p/3Np3/1b1nP3/3P4/PPP2PPP/R2K1BNR b kq - 1 10",
+    "play": "Ba5",
+    "played": "Nb5",
+    "why": "You played Nb5, and Nxb4 is the strong reply. Winning chances: 44% to 10%. Best was Ba5 Nxf6+ Kd8.",
+    "before": {
+      "fen": "r1b1k2r/ppp2p2/3p1p1p/4p3/1b1nP3/2NP4/PPP2PPP/R2K1BNR w kq - 0 10",
+      "move": "Nd5"
+    },
+    "moveNumber": 10,
+    "gameMoves": 27,
+    "date": "2026-11-26",
+    "game": "https://www.chess.com/game/live/188100547328"
+  },
+  {
+    "fen": "r1b1k2r/ppp2p2/3p1p1p/1nbNp3/P3P3/3P4/1PP2PPP/R2K1BNR b kq - 0 12",
+    "play": "c6",
+    "played": "O-O",
+    "why": "You played O-O, and axb5 is the strong reply. Winning chances: 46% to 11%. Best was c6 d4 Nxd4.",
+    "before": {
+      "fen": "r1b1k2r/ppp2p2/3p1p1p/1nbNp3/4P3/P2P4/1PP2PPP/R2K1BNR w kq - 1 12",
+      "move": "a4"
+    },
+    "moveNumber": 12,
+    "gameMoves": 27,
+    "date": "2026-11-26",
+    "game": "https://www.chess.com/game/live/188100547328"
+  },
+  {
+    "fen": "1B6/P7/8/8/8/5pp1/8/5K1k w - - 1 59",
+    "play": "Bxg3",
+    "played": "a8=Q",
+    "why": "You played a8=Q, and g2+ is the strong reply. Winning chances: 100% to 12%. You had mate in 2: Bxg3 f2 a8=Q#.",
+    "before": {
+      "fen": "1B6/P7/8/8/8/5pp1/7k/5K2 b - - 0 58",
+      "move": "Kh1"
+    },
+    "moveNumber": 59,
+    "gameMoves": 63,
+    "date": "2026-11-25",
+    "game": "https://www.chess.com/game/live/188011457172"
+  },
+  {
+    "fen": "r3k3/2pr3p/ppb1pq2/6p1/4P3/2N3P1/PPPR1P2/2KQ3R w q - 1 23",
+    "play": "Rxd7",
+    "played": "f4",
+    "why": "You played f4, and O-O-O is the strong reply. Winning chances: 78% to 48%. Best was Rxd7 Bxd7 Qh5+.",
+    "before": {
+      "fen": "r3k3/2p2r1p/ppb1pq2/6p1/4P3/2N3P1/PPPR1P2/2KQ3R b q - 0 22",
+      "move": "Rd7"
+    },
+    "moveNumber": 23,
+    "gameMoves": 63,
+    "date": "2026-11-25",
+    "game": "https://www.chess.com/game/live/187999693724"
+  }
+]

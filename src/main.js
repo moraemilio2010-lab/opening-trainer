@@ -1,7 +1,7 @@
 import './style.css';
 import { createBoard } from './board.js';
 import { drill } from './drill.js';
-import { positions, repertoires } from './repertoire.js';
+import { mistakes, positions, repertoires } from './repertoire.js';
 import { initReport } from './report.js';
 import { loadCards, saveCards } from './progress.js';
 import { initTheme } from './theme.js';
@@ -29,6 +29,7 @@ function showProgress({ line, index, total }) {
   $('progress').style.transform = `scaleX(${index / total})`;
 }
 
+const all = [...positions, ...mistakes];
 const cards = loadCards();
 let saved = true;
 
@@ -58,7 +59,7 @@ function nextText(days) {
 
 /** Ends a session. `session` is empty when there was nothing to drill. */
 function showSummary(session, missed) {
-  const days = nextDue(positions, cards, today());
+  const days = nextDue(all, cards, today());
   $('frame').hidden = true;
   $('report').hidden = true;
   $('summary').hidden = false;
@@ -74,7 +75,7 @@ function showSummary(session, missed) {
   $('score').textContent = session.length
     ? `${session.length - missed.length} of ${session.length} correct`
     : days === 0
-      ? `${pickSession(positions, cards, today()).length} to drill`
+      ? `${pickSession(all, cards, today()).length} to drill`
       : 'Nothing due';
   $('outcome').textContent = missed.length
     ? `${missed.length} missed · back in the next session`
@@ -91,7 +92,13 @@ function showSummary(session, missed) {
   );
   showPlans(session);
   $('recap').scrollTop = 0;
-  $('again').hidden = days !== 0;
+  showButtons();
+}
+
+/** Offer only what has something due. */
+function showButtons() {
+  $('again').hidden = nextDue(positions, cards, today()) !== 0;
+  $('mistakes').hidden = nextDue(mistakes, cards, today()) !== 0;
 }
 
 /** The written plan of every opening that was in the session. */
@@ -110,18 +117,24 @@ function showPlans(session) {
   );
 }
 
-async function start() {
-  const session = pickSession(positions, cards, today());
+async function play(session) {
   showSummary(session, session.length ? await runSession(session) : []);
 }
 
+const due = (list) => pickSession(list, cards, today());
+
+/** Openings first. Once they are done for the day, mistakes from my games. */
+function start() {
+  const openings = due(positions);
+  play(openings.length ? openings : due(mistakes));
+}
+
 $('again').addEventListener('click', start);
+$('mistakes').addEventListener('click', () => play(due(mistakes)));
 
 // A page left open overnight should offer what has become due.
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !$('summary').hidden && $('again').hidden) {
-    $('again').hidden = nextDue(positions, cards, today()) !== 0;
-  }
+  if (!document.hidden && !$('summary').hidden) showButtons();
 });
 
 initReport({ repertoires, cards, onDrop: () => (saved = saveCards(cards)), onBack: () => showSummary([], []) });

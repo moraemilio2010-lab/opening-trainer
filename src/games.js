@@ -15,7 +15,7 @@ export async function fetchGames(year, month, player = PLAYER) {
 }
 
 /** The moves live only in the PGN, after the headers, mixed with clock comments. */
-function readSans(pgn) {
+export function readSans(pgn) {
   return pgn
     .slice(pgn.indexOf('\n\n'))
     .replace(/\{[^}]*\}/g, ' ')
@@ -23,7 +23,7 @@ function readSans(pgn) {
     .filter((token) => token && !/^(\d+\.+|1-0|0-1|1\/2-1\/2|\*)$/.test(token));
 }
 
-function replay(sans) {
+export function replay(sans) {
   const chess = new Chess();
   return sans.map((san) => chess.move(san));
 }
