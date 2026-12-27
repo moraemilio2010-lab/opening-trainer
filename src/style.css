@@ -1,10 +1,6 @@
 :root {
-  --bg: #0e0e11;
-  --surface: #16161a;
   --correct: #6ee7a0;
   --wrong: #f2626b;
-  --button: #2a2a31;
-  --button-active: #43434e;
   --muted: #7a7a85;
   --text: #e6e6ea;
   --edge: #a9a9b4;
@@ -15,16 +11,24 @@
   color-scheme: dark;
 }
 
-/* Board themes. Change a hex here and the grain follows. */
+/* Themes: the board, and a near-black tint to match. Change a hex and the grain follows. */
 [data-theme='wood'] {
-  --square-light: #c8aa75;
-  --square-dark: #825c37;
+  --square-light: #c4a570;
+  --square-dark: #7e5835;
+  --bg: #110f0d;
+  --surface: #1a1714;
+  --button: #2d2822;
+  --button-active: #453d34;
   --texture: url('./textures/wood.webp');
 }
 
 [data-theme='marble'] {
-  --square-light: #d4e1e5;
-  --square-dark: #789bb0;
+  --square-light: #c3d3da;
+  --square-dark: #6b8fa6;
+  --bg: #0c0f13;
+  --surface: #14191f;
+  --button: #232b34;
+  --button-active: #36424e;
   --texture: url('./textures/marble.webp');
 }
 

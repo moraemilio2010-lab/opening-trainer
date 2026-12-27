@@ -13,7 +13,10 @@ function load() {
 /** Apply the remembered board theme, and wire up the buttons that change it. */
 export function initTheme(buttons) {
   const apply = (theme) => {
-    document.documentElement.dataset.theme = theme;
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    // Safari colours its own bars with this.
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
     for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.pick === theme);
   };
   for (const b of buttons) {

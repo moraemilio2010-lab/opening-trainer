@@ -87,9 +87,9 @@ Works in a car with no signal. PWA, service worker, content cached, progress in 
 - Haptics on answer: short tick right, double buzz wrong.
 
 ### Feel
-- Dark by default. Background #0E0E11, surfaces #16161A.
+- Dark by default, faintly tinted to match the board. Wood: background #110F0D, surfaces #1A1714. Blue marble: background #0C0F13, surfaces #14191F.
 - Accent only: #6EE7A0 correct, #F2626B wrong.
-- Two board themes, switched on the end-of-session card and remembered: Wood (#C8AA75 light, #825C37 dark, default) and Blue marble (#D4E1E5 light, #789BB0 dark). The rest of the app stays dark.
+- Two board themes, switched on the end-of-session card and remembered: Wood (#C4A570 light, #7E5835 dark, default) and Blue marble (#C3D3DA light, #6B8FA6 dark).
 - Pieces snap with a ~150ms spring.
 - Correct: board edge pulses green, next position slides in. NO MODAL.
 - Wrong: brief shake, correct move animates, why text appears.
