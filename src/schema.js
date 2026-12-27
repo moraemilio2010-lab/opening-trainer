@@ -2,6 +2,7 @@
 //
 //   { "id", "name", "color": "white" | "black",
 //     "reachedBy": [[SAN, ...], ...],   move sequences that enter the opening
+//     "plan",                           what to aim for after the opening
 //     "nodes": [{ "fen",                a position where you are to move
 //                 "play": SAN,          the correct move
 //                 "why",                shown after answering
@@ -15,13 +16,13 @@ import { Chess } from 'chess.js';
 export const positionId = (fen) => fen.split(' ').slice(0, 4).join(' ');
 
 /**
- * Returns { id, name, color, reachedBy, positions }, with positions in line
+ * Returns { id, name, color, reachedBy, plan, positions }, with positions in line
  * order. A line is a path through the nodes until no reply has a node. A
  * position shared by several lines appears once, counted as part of the first.
  * Throws on bad data; it never repairs anything.
  */
 export function readRepertoire(data) {
-  const { id, name, color, reachedBy } = data;
+  const { id, name, color, reachedBy, plan } = data;
   const fail = (where, message) => {
     throw new Error(`${id}: ${where}: ${message}`);
   };
@@ -75,5 +76,5 @@ export function readRepertoire(data) {
   for (const pos of nodes.keys()) if (!targets.has(pos)) walk(pos, undefined, []);
   if (positions.size !== nodes.size) fail('nodes', 'some are only reached from themselves');
 
-  return { id, name, color, reachedBy, positions: [...positions.values()] };
+  return { id, name, color, reachedBy, plan, positions: [...positions.values()] };
 }

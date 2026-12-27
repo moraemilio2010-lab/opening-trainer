@@ -58,7 +58,7 @@ Loop 3 is why this exists instead of Chessable. If loop 3 gets cut, cancel the p
 
 ## 4. Non-goals
 
-- Not an engine. No evaluation. Stored lines only.
+- Not an engine. No evaluation in the app. Stored lines only. The Stage 5 script may use an engine to find mistakes.
 - Not a puzzle app. No Lichess puzzle import.
 - No accounts, login, or multiplayer.
 - Not native. Web, must work in mobile Safari.
@@ -89,7 +89,7 @@ Works in a car with no signal. PWA, service worker, content cached, progress in 
 ### Feel
 - Dark by default. Background #0E0E11, surfaces #16161A.
 - Accent only: #6EE7A0 correct, #F2626B wrong.
-- Board squares #2A2A31 dark, #43434E light - muted so pieces are brightest.
+- Two board themes, switched on the end-of-session card and remembered: Wood (#C8AA75 light, #825C37 dark, default) and Blue marble (#D4E1E5 light, #789BB0 dark). The rest of the app stays dark.
 - Pieces snap with a ~150ms spring.
 - Correct: board edge pulses green, next position slides in. NO MODAL.
 - Wrong: brief shake, correct move animates, why text appears.
@@ -108,6 +108,7 @@ Repertoire files live at content/repertoire/<slug>.json
 - Each node: fen, play (correct move), why (shown after answering), replies (White move -> resulting FEN).
 - reachedBy lists move sequences that enter the opening.
 - Every node needs a why.
+- plan: what to aim for after the opening. Shown on the end-of-session card.
 - Depth 8-10 plies.
 
 Progress: localStorage key trainer.progress.v1
@@ -131,7 +132,7 @@ Stage 4 before any polish.
 
 ## 9. Content roadmap - four openings
 
-Each unlocks when the previous hits 80% accuracy in real games.
+Add the next one as soon as it has sourced moves. It does not wait for the previous one.
 
 1. Caro-Kann Advance (Black) - fixes 36%. Already his line.
 2. Slav Defense (Black vs 1.d4) - fixes 42%. Chosen for transfer: same c6+d5 skeleton as the Caro-Kann.

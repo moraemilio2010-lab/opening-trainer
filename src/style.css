@@ -3,8 +3,8 @@
   --surface: #16161a;
   --correct: #6ee7a0;
   --wrong: #f2626b;
-  --square-dark: #2a2a31;
-  --square-light: #43434e;
+  --button: #2a2a31;
+  --button-active: #43434e;
   --muted: #7a7a85;
   --text: #e6e6ea;
   --edge: #a9a9b4;
@@ -13,6 +13,19 @@
   /* Full width, but never taller than the lower two-thirds of the screen. */
   --board: min(100vw, calc(66.66vh - var(--bottom)));
   color-scheme: dark;
+}
+
+/* Board themes. Change a hex here and the grain follows. */
+[data-theme='wood'] {
+  --square-light: #c8aa75;
+  --square-dark: #825c37;
+  --texture: url('./textures/wood.webp');
+}
+
+[data-theme='marble'] {
+  --square-light: #d4e1e5;
+  --square-dark: #789bb0;
+  --texture: url('./textures/marble.webp');
 }
 
 @supports (height: 1dvh) {
@@ -158,7 +171,9 @@ body {
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  box-shadow: inset 0 0 0 4px var(--correct);
+  box-shadow:
+    inset 0 0 0 4px var(--correct),
+    inset 0 0 0 6px var(--bg);
   opacity: 0;
 }
 
@@ -189,38 +204,46 @@ body {
 
 /* .cg-wrap outranks the background-size in chessground's base CSS. */
 .cg-wrap cg-board {
-  background: conic-gradient(
-      var(--square-dark) 25%,
-      var(--square-light) 0 50%,
-      var(--square-dark) 0 75%,
-      var(--square-light) 0
-    )
-    0 0 / 25% 25%;
+  background:
+    var(--texture) 0 0 / 100% 100%,
+    conic-gradient(
+        var(--square-dark) 25%,
+        var(--square-light) 0 50%,
+        var(--square-dark) 0 75%,
+        var(--square-light) 0
+      )
+      0 0 / 25% 25%;
+  /* Mid-grey in the texture leaves the colour as it is. */
+  background-blend-mode: soft-light;
 }
 
-/* Black pieces need an edge to read against the muted squares. */
+/* A light edge keeps black pieces readable on the dark squares. */
 .cg-wrap piece.black {
   filter: drop-shadow(0 0 0.6px var(--edge)) drop-shadow(0 0 0.6px var(--edge));
 }
 
 cg-board square.last-move {
-  background: rgb(255 255 255 / 0.07);
+  background: rgb(0 0 0 / 0.16);
 }
 
 cg-board square.selected {
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(0 0 0 / 0.32);
 }
 
 cg-board square.move-dest {
-  background: radial-gradient(rgb(255 255 255 / 0.28) 18%, transparent 20%);
+  background: radial-gradient(rgb(0 0 0 / 0.34) 18%, transparent 20%);
 }
 
 cg-board square.oc.move-dest {
-  background: radial-gradient(transparent 64%, rgb(255 255 255 / 0.28) 66%);
+  background: radial-gradient(transparent 64%, rgb(0 0 0 / 0.34) 66%);
 }
 
 cg-board square.answer {
-  box-shadow: inset 0 0 0 3px var(--correct);
+  /* The dark line keeps the green visible on light squares. */
+  box-shadow:
+    inset 0 0 0 1px var(--bg),
+    inset 0 0 0 4px var(--correct),
+    inset 0 0 0 5px var(--bg);
 }
 
 /* ---- summary and game report, shown in place of the board ---- */
@@ -229,9 +252,10 @@ cg-board square.answer {
   display: none !important;
 }
 
+/* Reaches up over the explanation area, which is empty while a card shows. */
 .card {
   position: absolute;
-  inset: 0;
+  inset: -120px 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -245,12 +269,14 @@ cg-board square.answer {
   line-height: 36px;
 }
 
-#missed {
+#recap {
   flex: 1;
   min-height: 0;
-  margin-top: 8px;
-  padding: 0;
   overflow-y: auto;
+}
+
+#missed {
+  padding: 0;
   list-style: none;
 }
 
@@ -270,7 +296,7 @@ cg-board square.answer {
   height: 52px;
   border: 0;
   border-radius: 8px;
-  background: var(--square-dark);
+  background: var(--button);
   color: var(--text);
   font: inherit;
   cursor: pointer;
@@ -278,7 +304,7 @@ cg-board square.answer {
 }
 
 .card button:active {
-  background: var(--square-light);
+  background: var(--button-active);
 }
 
 .card button:focus-visible {
@@ -297,6 +323,45 @@ cg-board square.answer {
 
 .card .buttons button {
   flex: 1;
+}
+
+#plans p {
+  margin: 4px 0 12px;
+}
+
+#plans .label {
+  margin: 8px 0 0;
+}
+
+.card button {
+  white-space: nowrap;
+}
+
+.card .pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  background: none;
+  color: var(--muted);
+}
+
+.card .pick[aria-pressed='true'] {
+  background: var(--button);
+  color: var(--text);
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: conic-gradient(
+    var(--square-dark) 25%,
+    var(--square-light) 0 50%,
+    var(--square-dark) 0 75%,
+    var(--square-light) 0
+  );
 }
 
 #findings {

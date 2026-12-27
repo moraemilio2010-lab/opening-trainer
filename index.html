@@ -23,9 +23,18 @@
         <div id="summary" class="card" hidden>
           <p id="score"></p>
           <p id="outcome" class="label"></p>
-          <ul id="missed"></ul>
-          <button id="again" type="button">Next session</button>
-          <button id="check" type="button">Check my games</button>
+          <div id="recap">
+            <ul id="missed"></ul>
+            <div id="plans"></div>
+          </div>
+          <div class="buttons" role="group" aria-label="Board theme">
+            <button class="pick" type="button" data-pick="wood"><span class="swatch" data-theme="wood"></span>Wood</button>
+            <button class="pick" type="button" data-pick="marble"><span class="swatch" data-theme="marble"></span>Blue marble</button>
+          </div>
+          <div class="buttons">
+            <button id="check" type="button">Check my games</button>
+            <button id="again" type="button">Next session</button>
+          </div>
         </div>
         <div id="report" class="card" hidden>
           <p id="headline"></p>

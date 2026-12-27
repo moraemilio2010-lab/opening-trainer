@@ -4,6 +4,7 @@ import { drill } from './drill.js';
 import { positions, repertoires } from './repertoire.js';
 import { initReport } from './report.js';
 import { loadCards, saveCards } from './progress.js';
+import { initTheme } from './theme.js';
 import { nextDue, pickSession, review, today } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,6 +13,8 @@ const $ = (id) => document.getElementById(id);
 for (const type of ['gesturestart', 'gesturechange']) {
   document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
 }
+
+initTheme(document.querySelectorAll('[data-pick]'));
 
 const ui = {
   board: createBoard($('board')),
@@ -66,7 +69,7 @@ function showSummary(session, missed) {
   $('progress').style.transform = 'scaleX(0)';
   $('status').className = '';
   $('status').textContent = '';
-  $('explanation').textContent = saved ? '' : 'This browser is not saving progress. It will be lost when the page closes.';
+  $('explanation').textContent = '';
 
   $('score').textContent = session.length
     ? `${session.length - missed.length} of ${session.length} correct`
@@ -86,7 +89,25 @@ function showSummary(session, missed) {
       return li;
     }),
   );
+  showPlans(session);
+  $('recap').scrollTop = 0;
   $('again').hidden = days !== 0;
+}
+
+/** The written plan of every opening that was in the session. */
+function showPlans(session) {
+  const drilled = repertoires.filter((r) => r.plan && r.positions.some((p) => session.includes(p)));
+  $('plans').replaceChildren(
+    saved ? '' : 'This browser is not saving progress. It will be lost when the page closes.',
+    ...drilled.flatMap((r) => {
+      const title = document.createElement('p');
+      title.className = 'label';
+      title.textContent = `Plan · ${r.name}`;
+      const text = document.createElement('p');
+      text.textContent = r.plan;
+      return [title, text];
+    }),
+  );
 }
 
 async function start() {
