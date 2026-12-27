@@ -2,10 +2,12 @@ import './style.css';
 import { createBoard } from './board.js';
 import { drill } from './drill.js';
 import { mistakes, positions, repertoires } from './repertoire.js';
+import { initGoal } from './goal.js';
 import { initReport } from './report.js';
 import { loadCards, saveCards } from './progress.js';
 import { initTheme } from './theme.js';
 import { nextDue, pickSession, review, today } from './srs.js';
+import { currentStreak, extendStreak, loadStreak, saveStreak } from './streak.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,24 +25,34 @@ const ui = {
   explanation: $('explanation'),
 };
 
-function showProgress({ line, index, total }) {
+function showProgress({ line, index, total }, done) {
   $('line').textContent = line;
   $('count').textContent = `Move ${index} of ${total}`;
-  $('progress').style.transform = `scaleX(${index / total})`;
+  $('progress').style.transform = `scaleX(${done})`;
 }
 
 const all = [...positions, ...mistakes];
 const cards = loadCards();
 let saved = true;
+let streak = loadStreak();
+
+const dueAfterPractice = () => (streak ? nextDue(all, cards, streak.last + 1) : 0);
+
+function showStreak() {
+  $('streak').textContent = plural(currentStreak(streak, dueAfterPractice(), today()), 'day');
+}
 
 async function runSession(session) {
   $('summary').hidden = true;
   $('frame').hidden = false;
   const missed = [];
   for (const [i, position] of session.entries()) {
-    showProgress(position);
+    showProgress(position, (i + 1) / session.length);
     $('session').textContent = `${i + 1} of ${session.length}`;
     await drill(ui, position, (correct) => {
+      streak = extendStreak(streak, dueAfterPractice(), today()); // before the cards change
+      saveStreak(streak);
+      showStreak();
       cards[position.key] = review(cards[position.key], correct, today());
       saved = saveCards(cards);
       if (!correct) missed.push(position);
@@ -53,7 +65,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function nextText(days) {
   if (days === null) return 'No positions loaded';
-  if (days === 0) return 'Due now';
+  if (days === 0) return 'More due today';
   return `Next review in ${plural(days, 'day')}`;
 }
 
@@ -134,9 +146,13 @@ $('mistakes').addEventListener('click', () => play(due(mistakes)));
 
 // A page left open overnight should offer what has become due.
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !$('summary').hidden) showButtons();
+  if (document.hidden) return;
+  showStreak();
+  if (!$('summary').hidden) showButtons();
 });
 
 initReport({ repertoires, cards, onDrop: () => (saved = saveCards(cards)), onBack: () => showSummary([], []) });
 
+showStreak();
+initGoal(repertoires, { label: $('goal-label'), value: $('goal') });
 start();

@@ -82,12 +82,35 @@ body {
   padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
 }
 
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  white-space: nowrap;
+}
+
+.stats span {
+  display: block;
+}
+
+.stats p:last-child {
+  text-align: right;
+}
+
 .meta {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   height: 18px;
   white-space: nowrap;
+}
+
+/* Sentence case: the longest opening name has to fit. */
+.info .meta,
+.info .row {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 #line {
@@ -163,6 +186,7 @@ body {
 
 #frame {
   position: relative;
+  overflow: hidden; /* the next position slides in from outside */
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
@@ -265,8 +289,16 @@ cg-board square.answer {
   gap: 8px;
   padding: 24px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
   background: var(--surface);
+  animation: appear var(--ease);
 }
 
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.big,
 #score,
 #headline {
   font-size: 28px;
@@ -393,6 +425,41 @@ cg-board square.answer {
   text-underline-offset: 3px;
 }
 
+/* The longest explanations need smaller text to fit in five lines. */
+@media (max-width: 340px) {
+  #explanation {
+    font-size: 14px;
+  }
+}
+
+/* No room for the stats above the board: only show them with the cards. */
+@media (max-height: 600px) {
+  .stats {
+    margin-bottom: 8px;
+  }
+
+  #app:has(#frame:not([hidden])) .stats {
+    display: none;
+  }
+
+  #app:has(#frame[hidden]) .answer {
+    display: none;
+  }
+
+  #app:has(#frame[hidden]) {
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+
+  #app:has(#frame[hidden]) .stage {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .card {
+    inset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -400,6 +467,7 @@ cg-board square.answer {
     transition: none !important;
   }
 
+  .card,
   #frame.wrong {
     animation: none;
   }

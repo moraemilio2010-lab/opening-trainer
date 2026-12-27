@@ -1,4 +1,5 @@
 import { Chess } from 'chess.js';
+import { buzz } from './haptics.js';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -37,10 +38,14 @@ export async function drill({ board, frame, status, explanation }, position, onA
   frame.classList.remove('correct', 'wrong');
 
   if (lead) {
-    board.show(lead.fen, { orientation });
-    await wait(350);
+    // Within a line the opponent just replies. Anything else slides in.
+    if (lead.fen === board.fen()) await wait(150);
+    else {
+      board.show(lead.fen, { orientation, slide: true });
+      await wait(450);
+    }
   }
-  board.show(fen, { orientation, lastMove: lead?.lastMove });
+  board.show(fen, { orientation, lastMove: lead?.lastMove, slide: !lead });
 
   const played = await board.ask(fen);
   // Only from/to are compared: a promotion takes the repertoire's piece.
@@ -55,6 +60,7 @@ export async function drill({ board, frame, status, explanation }, position, onA
   status.replaceChildren(correct ? 'Correct · ' : 'Wrong · correct is ', san);
   explanation.textContent = position.explanation;
   flash(frame, correct ? 'correct' : 'wrong');
+  buzz(correct);
 
   if (!correct) {
     await wait(250);

@@ -33,19 +33,31 @@ export function createBoard(el) {
     movable: { free: false },
   });
 
+  let shown;
+
   /** Show a position. The board does not accept moves until `ask`. */
-  function show(fen, { orientation, lastMove, answer } = {}) {
+  function show(fen, { orientation, lastMove, answer, slide } = {}) {
     const chess = new Chess(fen, { skipValidation: true });
     ground.cancelMove();
     ground.set({
       fen,
       ...(orientation && { orientation }),
       turnColor: colorOf(chess),
-      animation: { enabled: !reducedMotion.matches, duration: 150 },
+      animation: { enabled: !slide && !reducedMotion.matches, duration: 150 },
       highlight: { custom: new Map((answer ?? []).map((sq) => [sq, 'answer'])) },
       movable: { color: undefined, dests: new Map() },
     });
     ground.set({ lastMove }); // separate: set() ignores an undefined lastMove alongside a fen
+    // The first position is simply there.
+    if (slide && shown && !reducedMotion.matches) {
+      const animation = el.querySelector('cg-container').animate(
+        [{ transform: 'translateX(100%)' }, { transform: 'none' }],
+        { duration: 220, easing: 'ease-out' },
+      );
+      // Chessground may have measured the board on the way in. Taps need its final place.
+      animation.onfinish = () => ground.state.dom.bounds.clear();
+    }
+    shown = fen;
   }
 
   /** Accept one legal move by drag or tap, and resolve with { from, to }. */
@@ -68,5 +80,5 @@ export function createBoard(el) {
     });
   }
 
-  return { show, ask };
+  return { show, ask, fen: () => shown };
 }

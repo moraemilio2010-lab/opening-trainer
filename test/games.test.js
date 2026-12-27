@@ -1,7 +1,7 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { Chess, DEFAULT_POSITION } from 'chess.js';
-import { compareGames, groupDivergences } from '../src/games.js';
+import { compareGames, countWins, groupDivergences } from '../src/games.js';
 import { readRepertoire } from '../src/schema.js';
 
 // Mechanical test data built from arbitrary moves, not opening advice.
@@ -68,4 +68,17 @@ test('a game in two repertoires is judged once, by the one that knows it earlies
     assert.deepEqual([of('Special').reached, of('Special').followed.length], [2, 1]);
     assert.equal(of('Special').divergences[0].played, 'a6');
   }
+});
+
+test('win rate counts games of one speed that entered the opening', () => {
+  const played = (moves, result, time_class = 'rapid') =>
+    game(moves, { time_class, black: { username: 'PinguinChess123', result } });
+  const games = [
+    played('1. a3 1... h6 0-1', 'win'),
+    played('1. b3 1... a6 1/2-1/2', 'agreed'),
+    played('1. a3 1... a6 1-0', 'resigned'),
+    played('1. a3 1... a6 0-1', 'win', 'blitz'),
+    played('1. e4 1... e5 0-1', 'win'),
+  ];
+  assert.deepEqual(countWins(games, [repertoire], 'rapid'), { won: 1, played: 3 });
 });

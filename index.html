@@ -11,9 +11,13 @@
   <body>
     <main id="app">
       <header class="info">
+        <div class="stats">
+          <p><span id="goal-label" class="label"></span><span id="goal" class="big"></span></p>
+          <p><span class="label">Streak</span><span id="streak" class="big"></span></p>
+        </div>
         <div class="meta label"><span id="line"></span><span id="count"></span></div>
         <div class="track"><div id="progress"></div></div>
-        <div aria-live="polite">
+        <div class="answer" aria-live="polite">
           <p class="row label"><span id="status"></span><span id="session"></span></p>
           <p id="explanation"></p>
         </div>
